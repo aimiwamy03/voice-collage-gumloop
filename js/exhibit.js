@@ -1,45 +1,53 @@
-// The exhibition is over: the live site becomes a read-only living gallery.
-// Every visitor sees the same archive, loaded from the repo; nothing can be recorded, remixed, uploaded or deleted.
-// To reopen contributions, set closed: false.
-const EXHIBIT = { closed: true, dir: 'archive/gumloop-2026-11-19/' };
+// After the exhibition: the live site keeps the whole playable interface (cards, shuffling, painting),
+// and the gallery shows the night's archive (loaded from the repo) to every visitor, plus whatever they make
+// themselves, which stays only in their own browser. Words need the visitor's own Deepgram key; nothing is uploaded.
+const EXHIBIT = { archive: true, dir: 'archive/gumloop-2026-11-19/', idBase: 100000 };
 
 (function () {
-  if (!EXHIBIT.closed) return;
-  document.body.classList.add('closed');
+  if (!EXHIBIT.archive) return;
+  document.body.classList.add('archived');
+  if (window.SHARE) SHARE.url = ''; // no uploads from the public site (the take-home QR stays off)
+  // visitors' own pieces are numbered after the night's
+  const NEXT = 53;
+  if (collageNo < NEXT) { collageNo = NEXT; try { localStorage.setItem('vc_no', String(NEXT)); } catch (e) {} $('noLabel').textContent = 'No. ' + pad3(collageNo); }
+
   const base = new URL(EXHIBIT.dir, location.href).href;
+  const isArchived = id => typeof id === 'number' && id >= EXHIBIT.idBase;
   let list = null;
   const load = async () => {
     if (list) return list;
-    const meta = await (await fetch(base + 'archive.json', { cache: 'no-cache' })).json();
-    list = meta.map(m => {
-      const file = fileBase(m); // same names the zip used
-      return {
-        id: m.no, no: m.no, name: m.name || '', at: Date.parse(m.at), mode: m.mode, question: m.question, words: m.words || [],
-        langs: m.languages || [], params: m.settings || {}, parentNo: m.after, parentName: m.afterName,
-        thumb: base + file + '.jpg', imgUrl: base + file + '.jpg', videoUrl: base + file + '.mp4', video: true,
-      };
-    });
+    try {
+      const meta = await (await fetch(base + 'archive.json', { cache: 'no-cache' })).json();
+      list = meta.map(m => {
+        const file = fileBase(m); // the same names the zip used
+        return {
+          id: EXHIBIT.idBase + m.no, no: m.no, name: m.name || '', at: Date.parse(m.at), mode: m.mode, question: m.question, words: m.words || [],
+          langs: m.languages || [], params: m.settings || {}, parentNo: m.after, parentName: m.afterName, archived: true,
+          thumb: base + file + '.jpg', imgUrl: base + file + '.jpg', videoUrl: base + file + '.mp4', video: true,
+        };
+      });
+    } catch (e) { console.warn('archive unavailable', e); list = []; }
     return list;
   };
   const blob = async url => { const r = await fetch(url); if (!r.ok) throw new Error(r.status); return r.blob(); };
-  // serve the archive instead of this browser's storage
+
+  const localAll = allWorks, localGet = getWork, localDelete = deleteWork;
   allWorks = async withBlobs => {
-    const l = await load();
-    if (!withBlobs) return l.map(w => ({ ...w, img: null }));
-    return Promise.all(l.map(async w => ({ ...w, img: await blob(w.imgUrl), video: await blob(w.videoUrl).catch(() => null) })));
+    const a = await load(); let mine = []; try { mine = await localAll(withBlobs); } catch (e) {}
+    const arch = withBlobs ? await Promise.all(a.map(async w => ({ ...w, img: await blob(w.imgUrl), video: await blob(w.videoUrl).catch(() => null) }))) : a.map(w => ({ ...w, img: null }));
+    return [...arch, ...mine];
   };
   getWork = async id => {
+    if (!isArchived(id)) return localGet(id);
     const w = (await load()).find(x => x.id === id); if (!w) return null;
     const [img, video] = await Promise.all([blob(w.imgUrl), blob(w.videoUrl).catch(() => null)]);
     return { ...w, img, video };
   };
-  deleteWork = async () => {};
+  deleteWork = async id => { if (!isArchived(id)) return localDelete(id); };
+  // the night's pieces can be remixed, downloaded and viewed, but not deleted
+  const show = showGalCard;
+  showGalCard = async w => { await show(w); $('galDelete').style.display = isArchived(w.id) ? 'none' : ''; };
+  const detail = openDetail;
+  openDetail = async id => { await detail(id); if (isArchived(id)) $('detDelete').style.display = 'none'; };
   archiveFilter = 'all';
-  // no contributing: straight into the gallery; the list view and the gallery lead to each other
-  const enter = () => openGallery(false);
-  $('galClose').onclick = () => { closeGallery(); openArchive(); };
-  $('archClose').onclick = () => { $('archive').classList.remove('show'); enter(); };
-  $('archWalk').onclick = () => { $('archive').classList.remove('show'); enter(); };
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') setTimeout(() => { if (!$('gallery').classList.contains('show') && !$('archive').classList.contains('show') && !$('relief').classList.contains('show')) enter(); }, 0); });
-  enter();
 })();

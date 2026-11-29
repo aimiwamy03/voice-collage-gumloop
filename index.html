@@ -153,10 +153,9 @@
   body.immersive .howto { display:none; }
   .customizeBtn { margin-top:14px; background:transparent; border:none; padding:6px 0; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); cursor:pointer; text-align:left; }
   .customizeBtn:hover { color:var(--ink); }
-  /* the exhibition is closed: a read-only living gallery */
-  body:not(.closed) .closednote, body.closed .opennote { display:none; }
-  body.closed .layout, body.closed header, body.closed #betaDot, body.closed #galClose, body.closed #galRemix, body.closed #galDelete,
-  body.closed #detRemix, body.closed #archTonight, body.closed #archAdmin, body.closed #takeHome, body.closed #imFinish, body.closed #zoomOut { display:none !important; }
+  /* after the exhibition: the night's archive is shown to everyone; new pieces stay in the visitor's browser */
+  body:not(.archived) .closednote, body.archived .opennote { display:none; }
+  body.archived #archTonight, body.archived #archAdmin, body.archived #takeHome { display:none !important; }
   .xclose { position:absolute; top:6px; right:6px; z-index:2; width:38px; height:38px; min-width:0; padding:0; border:none; background:transparent; color:#151412; font-family:'IBM Plex Mono', monospace; font-size:30px !important; font-weight:300; line-height:1; letter-spacing:0; cursor:pointer; }
   .xclose:hover { background:rgba(0,0,0,.07); }
   .panel > .xclose + div { padding-right:44px; }
@@ -459,7 +458,7 @@
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><h2>Archive</h2><span class="lbl" id="archMeta"></span></div>
     <div id="archList">
       <div class="row" style="justify-content:flex-start;margin-bottom:12px"><button class="ghost seg" id="archTonight">Tonight</button><button class="ghost seg" id="archAll">Everything</button><button id="archWalk">Walk the gallery →</button><button class="ghost" id="archZip">Download everything (.zip)</button></div>
-      <p class="note closednote" style="margin-bottom:12px">33 voices from one night: Gumloop × Linear Design Gallery, San Francisco, 19 November 2026. Each guest drew a question and answered it out loud; their voice made the piece. Tap one to see it, watch it being made, or download it.</p>
+      <p class="note closednote" style="margin-bottom:12px">33 voices from one night: Gumloop × Linear Design Gallery, San Francisco, 19 November 2026. Each guest drew a question and answered it out loud; their voice made the piece. Tap one to see it, download it, or remix it with your own voice. Anything you make here is kept only in this browser.</p>
       <p class="note opennote" style="margin-bottom:12px">Every piece made on this device. Tap one to download it, or remix it: start from that exact piece and add your own voice on top.</p>
       <div class="wallgrid" id="archGrid"></div>
     </div>
@@ -477,16 +476,16 @@
 </div>
 
 
-<script src="js/sources.js?v=6a9eb379"></script>
-<script src="js/params.js?v=6a9eb379"></script>
-<script src="js/paint.js?v=6a9eb379"></script>
-<script src="js/engine.js?v=6a9eb379"></script>
-<script src="js/audio.js?v=6a9eb379"></script>
-<script src="js/gallery.js?v=6a9eb379"></script>
+<script src="js/sources.js?v=91c62353"></script>
+<script src="js/params.js?v=91c62353"></script>
+<script src="js/paint.js?v=91c62353"></script>
+<script src="js/engine.js?v=91c62353"></script>
+<script src="js/audio.js?v=91c62353"></script>
+<script src="js/gallery.js?v=91c62353"></script>
 <script src="js/vendor/qrcode.js"></script>
 <script src="js/share-config.js"></script>
-<script src="js/share.js?v=6a9eb379"></script>
-<script src="js/ui.js?v=6a9eb379"></script>
-<script src="js/exhibit.js?v=6a9eb379"></script>
+<script src="js/share.js?v=91c62353"></script>
+<script src="js/ui.js?v=91c62353"></script>
+<script src="js/exhibit.js?v=91c62353"></script>
 </body>
 </html>

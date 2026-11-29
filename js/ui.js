@@ -195,7 +195,7 @@ function onMidi(ev) {
 }
 
 // ---------- Deepgram key ----------
-function refreshKeyUI() { $('keyToggle').textContent = dgKey ? 'Words: on · change Deepgram key' : 'Words: off · add Deepgram key'; setWordsStatus(dgKey ? 'words: ready' : 'words: off (no key)'); }
+function refreshKeyUI() { $('keyToggle').textContent = dgKey ? 'Words: on · change Deepgram key' : 'Words: off · add your own Deepgram key'; setWordsStatus(dgKey ? 'words: ready' : 'words: off (no key)'); }
 $('keyToggle').onclick = () => { $('keyPanel').classList.toggle('show'); $('keyIn').value = ''; $('keyIn').focus(); };
 $('keySave').onclick = () => { const v = $('keyIn').value.trim(); if (!v) return; dgKey = v; try { localStorage.setItem('vc_dg', v); } catch (e) {} $('keyIn').value = ''; $('keyPanel').classList.remove('show'); refreshKeyUI(); };
 $('keyClear').onclick = () => { dgKey = ''; try { localStorage.removeItem('vc_dg'); } catch (e) {} $('keyPanel').classList.remove('show'); refreshKeyUI(); };
