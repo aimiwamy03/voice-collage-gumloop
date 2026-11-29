@@ -477,7 +477,7 @@ $('archZip').onclick = async () => {
       meta.push({ no: w.no, name: w.name, at: new Date(w.at).toISOString(), mode: w.mode, question: w.question || null, words: w.words, languages: w.langs, after: w.parentNo || null, afterName: w.parentName || null, settings: w.params });
     }
     zip.file('archive.json', JSON.stringify(meta, null, 2));
-    downloadBlob(await zip.generateAsync({ type: 'blob' }), `voice-collage-archive-${new Date().toISOString().slice(0, 10)}.zip`);
+    downloadBlob(await zip.generateAsync({ type: 'blob' }, m => { $('archZip').textContent = `Packing… ${Math.round(m.percent)}%`; }), `voice-collage-archive-${new Date().toISOString().slice(0, 10)}.zip`);
   } catch (e) { $('archMeta').textContent = 'Could not build the zip: ' + e.message; }
   $('archZip').textContent = 'Download everything (.zip)';
 };
