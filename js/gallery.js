@@ -180,6 +180,7 @@ async function openGallery(focusNewest) {
     document.querySelectorAll('#galMood button').forEach(b => b.classList.toggle('on', b.dataset.l === m));
   };
   document.querySelectorAll('#galMood button').forEach(b => b.onclick = () => setMood(b.dataset.l));
+  setMood('disco'); // the gallery opens in Disco
   $('galReset').onclick = () => { const to = new T.Vector3(0, G.EYE, 3.6); glide = { from: pos.clone(), to, yawFrom: yaw, yawTo: 0, pitchTo: .02, t0: performance.now(), dur: 1400 }; }; // back to standing at the door, eyes level
   // ---------- the far wall: one of Aimi's drawings, painted floor to ceiling, with a door to her site ----------
   const links = [];
