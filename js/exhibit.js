@@ -52,5 +52,10 @@ const EXHIBIT = { archive: true, dir: 'archive/gumloop-2026-11-19/', idBase: 100
   const detail = openDetail;
   openDetail = async id => { await detail(id); if (isArchived(id)) $('detDelete').style.display = 'none'; };
   archiveFilter = 'all';
+  // ?embed=gallery — used when the gallery is shown inside rienespecial.com: straight into the hall, minimal chrome
+  if (new URLSearchParams(location.search).get('embed') === 'gallery') {
+    document.body.classList.add('embedded');
+    openGallery(false);
+  }
   allWorks().then(l => { if (l.length) $('navGalleryNote').textContent = `${l.length} pieces by everyone who took part`; }).catch(() => {});
 })();
