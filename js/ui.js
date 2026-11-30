@@ -669,3 +669,8 @@ function randomizeAll() {
 }
 { const again = $('againBtn').onclick; $('againBtn').onclick = e => { again(e); randomizeAll(); }; }
 randomizeAll();
+
+// ---------- landing: the two doors at the top ----------
+$('navMake').onclick = () => { closeGallery && $('gallery').classList.contains('show') && closeGallery(); $('archive').classList.remove('show'); };
+$('navGallery').onclick = () => openGallery(false);
+setTimeout(() => allWorks().then(l => { if (l.length) $('navGalleryNote').textContent = `${l.length} piece${l.length === 1 ? '' : 's'} by everyone who took part`; }).catch(() => {}), 0); // after the archive loader is in place

@@ -156,6 +156,15 @@
   /* after the exhibition: the night's archive is shown to everyone; new pieces stay in the visitor's browser */
   body:not(.archived) .closednote, body.archived .opennote { display:none; }
   body.archived #archTonight, body.archived #archAdmin, body.archived #takeHome { display:none !important; }
+  /* landing: two clear doors at the top — make one, or see them all */
+  header { justify-content:center !important; }
+  .choice { display:flex; gap:0; border:1px solid var(--ink); background:rgba(244,241,234,.55); }
+  .choice button { display:flex; flex-direction:column; align-items:flex-start; gap:4px; padding:12px 22px; min-width:240px; border:none; background:transparent; color:var(--ink); font-size:13px; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; text-align:left; }
+  .choice button + button { border-left:1px solid var(--ink); }
+  .choice button small { font-size:11px; letter-spacing:.02em; text-transform:none; opacity:.7; }
+  .choice button.on { background:var(--ink); color:#f4f1ea; }
+  .choice button:not(.on):hover { background:rgba(21,20,18,.08); }
+  @media (max-width: 640px) { .choice button { min-width:0; padding:10px 14px; } .choice button small { display:none; } }
   .xclose { position:absolute; top:6px; right:6px; z-index:2; width:38px; height:38px; min-width:0; padding:0; border:none; background:transparent; color:#151412; font-family:'IBM Plex Mono', monospace; font-size:30px !important; font-weight:300; line-height:1; letter-spacing:0; cursor:pointer; }
   .xclose:hover { background:rgba(0,0,0,.07); }
   .panel > .xclose + div { padding-right:44px; }
@@ -298,14 +307,14 @@
 </style>
 </head>
 <body>
-<header><span></span><span id="noLabel">No. 001</span></header>
+<header><nav class="choice" aria-label="Choose"><button class="on" id="navMake">✦ Make a painting<small>draw a card · speak · watch it paint</small></button><button id="navGallery">Enter the gallery →<small id="navGalleryNote">walk through everyone’s pieces</small></button></nav><span id="noLabel" hidden>No. 001</span></header>
 
 <main class="layout">
 <aside class="side left">
 <ol class="howto" id="howto">
   <li><b>Draw a card.</b><span>Read the question. Take your time — nothing is recording yet.</span></li>
   <li><b>Speak for 30 seconds.</b><span>Press “I’m ready”, then begin. Any language. Your voice paints as you talk.</span></li>
-  <li><b>Keep it.</b><span>Sign your piece, scan the code to take it home, and find yourself in the gallery.</span></li>
+  <li><b>Keep it.</b><span>Sign your piece, save it, and find yourself in the gallery.</span></li>
 </ol>
 <div class="simpleSurprise" id="simpleSurprise"><button class="surpriseBig" id="surpriseBig">Surprise me<small>a new look, chosen at random</small></button></div>
 <div class="controls" id="controls">
@@ -343,7 +352,7 @@
     <p class="sub" id="introSub"></p>
     <input class="namefield" id="nameIn" hidden type="text" maxlength="40" autocomplete="off" placeholder="Your name (to sign it, optional)">
     <button id="readyBtn">I’m ready →</button>
-    <div class="minilinks"><button class="link" id="openArchive">Everyone’s work</button>
+    <div class="minilinks"><button class="link" id="openArchive" hidden>Everyone’s work</button>
     <button class="link" id="keyToggle">Words: off · add Deepgram key</button>
     <div class="keypanel" id="keyPanel">
       <input id="keyIn" type="password" autocomplete="off" placeholder="Paste your Deepgram API key">
@@ -476,16 +485,16 @@
 </div>
 
 
-<script src="js/sources.js?v=91c62353"></script>
-<script src="js/params.js?v=91c62353"></script>
-<script src="js/paint.js?v=91c62353"></script>
-<script src="js/engine.js?v=91c62353"></script>
-<script src="js/audio.js?v=91c62353"></script>
-<script src="js/gallery.js?v=91c62353"></script>
+<script src="js/sources.js?v=df533247"></script>
+<script src="js/params.js?v=df533247"></script>
+<script src="js/paint.js?v=df533247"></script>
+<script src="js/engine.js?v=df533247"></script>
+<script src="js/audio.js?v=df533247"></script>
+<script src="js/gallery.js?v=df533247"></script>
 <script src="js/vendor/qrcode.js"></script>
 <script src="js/share-config.js"></script>
-<script src="js/share.js?v=91c62353"></script>
-<script src="js/ui.js?v=91c62353"></script>
-<script src="js/exhibit.js?v=91c62353"></script>
+<script src="js/share.js?v=df533247"></script>
+<script src="js/ui.js?v=df533247"></script>
+<script src="js/exhibit.js?v=df533247"></script>
 </body>
 </html>

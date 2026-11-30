@@ -94,7 +94,7 @@ async function openGallery(focusNewest) {
   let works = []; try { works = (await allWorks(false)).sort((a, b) => a.at - b.at); } catch (e) {}
   const langs = new Set(); works.forEach(w => (w.langs || []).forEach(l => langs.add(l)));
 
-  G.L = clamp(16 + works.length * .55, 26, 110);
+  G.L = clamp(20 + works.length * .6, 30, 120);
   const host = $('galCanvas'), vw = window.innerWidth, vh = window.innerHeight;
   const renderer = new T.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.setSize(vw, vh);
@@ -234,7 +234,7 @@ async function openGallery(focusNewest) {
   // walls as strips to pack: [name, length, start offset]
   // each wall packs its own salon cluster; works are dealt round-robin so every wall fills as the archive grows
   // the end wall belongs to the mural, so the pieces hang on the two long walls
-  const strips = [{ wall: 'end', len: G.W - 3, rows: 0 }, { wall: 'left', len: G.L - 9, rows: 4 }, { wall: 'right', len: G.L - 9, rows: 4 }]
+  const strips = [{ wall: 'end', len: G.W - 3, rows: 0 }, { wall: 'left', len: G.L - 16, rows: 4 }, { wall: 'right', len: G.L - 9, rows: 4 }]
     .map(st => ({ ...st, cursor: 0, row: 0, full: st.rows === 0 }));
   const ROW_Y = [1.15, 2.4, 3.65, 4.9, 6.15, 7.4], GAP = .16;
   let deal = 0;
@@ -255,7 +255,7 @@ async function openGallery(focusNewest) {
     const big = rand() < .16 ? 1.55 : 1, longest = (.8 + rand() * .4) * big, ar = img.width / img.height;
     const pw = ar >= 1 ? longest : longest * ar, ph = ar >= 1 ? longest / ar : longest;
     const sp = place(pw), yc = ROW_Y[sp.row] + (rand() - .5) * .22 + (big > 1 ? .25 : 0);
-    const slot = sp.wall === 'end' ? { wall: 'end', x: sp.along, y: yc, z: -G.L + .05 } : { wall: sp.wall, x: (sp.wall === 'left' ? -1 : 1) * (G.W / 2 - .05), y: yc, z: -G.L + 4.5 + (sp.along + (G.L - 9) / 2) };
+    const slot = sp.wall === 'end' ? { wall: 'end', x: sp.along, y: yc, z: -G.L + .05 } : { wall: sp.wall, x: (sp.wall === 'left' ? -1 : 1) * (G.W / 2 - .05), y: yc, z: -G.L + 4.5 + (sp.along + (sp.wall === 'left' ? G.L - 16 : G.L - 9) / 2) };
     const tex = new T.CanvasTexture((() => { const c = mk(img.width, img.height); c.getContext('2d').drawImage(img, 0, 0); return c; })()); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 8;
     const m = new T.Mesh(new T.BoxGeometry(pw, ph, .025), [base, base, base, base, new T.MeshStandardMaterial({ map: tex, roughness: .8 }), base]);
     const jx = (rand() - .5) * .08, jy = 0;

@@ -34,6 +34,8 @@ const EXHIBIT = { archive: true, dir: 'archive/gumloop-2026-11-19/', idBase: 100
   const localAll = allWorks, localGet = getWork, localDelete = deleteWork;
   allWorks = async withBlobs => {
     const a = await load(); let mine = []; try { mine = await localAll(withBlobs); } catch (e) {}
+    const seen = new Set(a.map(w => w.no + '|' + (w.name || '').toLowerCase()));
+    mine = mine.filter(w => !seen.has(w.no + '|' + (w.name || '').toLowerCase())); // the show laptop still has the night's pieces locally: don't count them twice
     const arch = withBlobs ? await Promise.all(a.map(async w => ({ ...w, img: await blob(w.imgUrl), video: await blob(w.videoUrl).catch(() => null) }))) : a.map(w => ({ ...w, img: null }));
     return [...arch, ...mine];
   };
@@ -50,4 +52,5 @@ const EXHIBIT = { archive: true, dir: 'archive/gumloop-2026-11-19/', idBase: 100
   const detail = openDetail;
   openDetail = async id => { await detail(id); if (isArchived(id)) $('detDelete').style.display = 'none'; };
   archiveFilter = 'all';
+  allWorks().then(l => { if (l.length) $('navGalleryNote').textContent = `${l.length} pieces by everyone who took part`; }).catch(() => {});
 })();
