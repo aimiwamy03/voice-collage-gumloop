@@ -102,7 +102,8 @@ async function openGallery(focusNewest) {
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
   host.innerHTML = ''; host.appendChild(renderer.domElement);
   const scene = new T.Scene(); scene.background = new T.Color('#f7f6f2'); scene.fog = new T.Fog('#f7f6f2', 60, 160);
-  const cam = new T.PerspectiveCamera(58, vw / vh, .05, 300);
+  const fovFor = ar => ar < 1 ? Math.min(82, 58 / Math.pow(ar, .45)) : 58; // tall phone screens see more of the hall
+  const cam = new T.PerspectiveCamera(fovFor(vw / vh), vw / vh, .05, 300);
 
   // ---------- the hall ----------
   const wallMat = new T.MeshStandardMaterial({ color: '#ffffff', emissive: '#efece6', emissiveIntensity: .45, roughness: .95 });
@@ -298,7 +299,7 @@ async function openGallery(focusNewest) {
   const wheel = e => { e.preventDefault(); step(-e.deltaY * .012); glide = null; };
   const kd = e => { if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'w', 'a', 's', 'd', 'W', 'A', 'S', 'D'].includes(e.key) && $('gallery').classList.contains('show')) { keys.add(e.key.toLowerCase()); e.preventDefault(); glide = null; } };
   const ku = e => keys.delete(e.key.toLowerCase());
-  const onResize = () => { renderer.setSize(window.innerWidth, window.innerHeight); cam.aspect = window.innerWidth / window.innerHeight; cam.updateProjectionMatrix(); };
+  const onResize = () => { renderer.setSize(window.innerWidth, window.innerHeight); cam.aspect = window.innerWidth / window.innerHeight; cam.fov = fovFor(cam.aspect); cam.updateProjectionMatrix(); };
   function step(d, strafe = 0) {
     const f = new T.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw)), r = new T.Vector3(Math.cos(yaw), 0, -Math.sin(yaw));
     pos.addScaledVector(f, d).addScaledVector(r, strafe);
@@ -329,7 +330,12 @@ async function openGallery(focusNewest) {
   el.addEventListener('pointerdown', down); el.addEventListener('pointermove', move); el.addEventListener('pointerup', up);
   el.addEventListener('wheel', wheel, { passive: false }); window.addEventListener('keydown', kd); window.addEventListener('keyup', ku); window.addEventListener('resize', onResize);
   // on-screen walking for phones
-  const hold = (id, fn) => { const b = $(id); let iv; b.onpointerdown = e => { e.preventDefault(); glide = null; iv = setInterval(fn, 16); }; b.onpointerup = b.onpointerleave = () => clearInterval(iv); };
+  const hold = (id, fn) => { // press-and-hold; on touch screens also stop on cancel and never get stuck walking
+    const b = $(id); let iv = null; const stop = () => { clearInterval(iv); iv = null; };
+    b.onpointerdown = e => { e.preventDefault(); stop(); glide = null; try { b.setPointerCapture(e.pointerId); } catch (x) {} iv = setInterval(fn, 16); };
+    b.onpointerup = b.onpointercancel = b.onlostpointercapture = stop; b.oncontextmenu = e => e.preventDefault();
+  };
+  window.addEventListener('blur', () => ['galFwd', 'galBack', 'galLeft', 'galRight'].forEach(id => $(id).onpointerup && $(id).onpointerup()));
   hold('galFwd', () => step(.09)); hold('galBack', () => step(-.09)); hold('galLeft', () => { yaw += .025; }); hold('galRight', () => { yaw -= .025; });
 
   let raf, last = performance.now();

@@ -55,6 +55,7 @@ const EXHIBIT = { archive: true, dir: 'archive/gumloop-2026-11-19/', idBase: 100
   // ?embed=gallery — used when the gallery is shown inside rienespecial.com: straight into the hall, minimal chrome
   if (new URLSearchParams(location.search).get('embed') === 'gallery') {
     document.body.classList.add('embedded');
+    try { if (window.self !== window.top) document.body.classList.add('framed'); } catch (err) { document.body.classList.add('framed'); } // inside another page
     openGallery(false);
   }
   allWorks().then(l => { if (l.length) $('navGalleryNote').textContent = `${l.length} pieces by everyone who took part`; }).catch(() => {});

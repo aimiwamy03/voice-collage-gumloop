@@ -167,7 +167,20 @@
   @media (max-width: 640px) { .choice button { min-width:0; padding:10px 14px; } .choice button small { display:none; } }
   /* embedded in another site: just the hall */
   body.embedded header, body.embedded .layout, body.embedded #galClose, body.embedded #galList, body.embedded #betaDot, body.embedded #galNote { display:none !important; }
-  @media (max-width: 640px) { body.embedded .galbar, body.embedded .galwalk, body.embedded .galtip { display:none !important; } } /* phone preview: just the hall */
+  @media (max-width: 640px) { body.framed .galbar, body.framed .galwalk, body.framed .galtip { display:none !important; } } /* phone preview inside rienespecial.com: just the hall */
+  /* phones and small screens: compact controls that fit, and buttons that behave under a finger */
+  .galbar button, .galwalk button { touch-action:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; }
+  @media (max-width: 640px) {
+    .galbar { left:10px; right:10px; top:max(10px, env(safe-area-inset-top)); gap:6px; flex-wrap:wrap; justify-content:flex-end; }
+    .galbar > span[style*="flex:1"] { display:none; }
+    .galmood { margin-right:0; order:2; width:100%; justify-content:flex-end; }
+    .galmood button { flex:1; max-width:84px; }
+    .galbar button { padding:8px 6px !important; font-size:10px !important; letter-spacing:.06em !important; }
+    .galbar .galx { font-size:20px !important; padding:3px 10px 5px !important; }
+    .galwalk { right:auto; left:50%; transform:translateX(-50%); bottom:max(14px, env(safe-area-inset-bottom)); gap:8px; }
+    .galwalk button { width:54px; height:54px; font-size:20px; }
+    .galtip, .galnote { display:none !important; }
+  }
   .embedFull { position:absolute; left:20px; top:18px; z-index:5; font:12px/1 'IBM Plex Mono', monospace; letter-spacing:.12em; text-transform:uppercase; color:#151412; background:rgba(243,241,236,.94); border:1px solid #151412; padding:10px 14px; text-decoration:none; }
   .xclose { position:absolute; top:6px; right:6px; z-index:2; width:38px; height:38px; min-width:0; padding:0; border:none; background:transparent; color:#151412; font-family:'IBM Plex Mono', monospace; font-size:30px !important; font-weight:300; line-height:1; letter-spacing:0; cursor:pointer; }
   .xclose:hover { background:rgba(0,0,0,.07); }
@@ -489,16 +502,16 @@
 </div>
 
 
-<script src="js/sources.js?v=a886f8bb"></script>
-<script src="js/params.js?v=a886f8bb"></script>
-<script src="js/paint.js?v=a886f8bb"></script>
-<script src="js/engine.js?v=a886f8bb"></script>
-<script src="js/audio.js?v=a886f8bb"></script>
-<script src="js/gallery.js?v=a886f8bb"></script>
+<script src="js/sources.js?v=0ad35fd9"></script>
+<script src="js/params.js?v=0ad35fd9"></script>
+<script src="js/paint.js?v=0ad35fd9"></script>
+<script src="js/engine.js?v=0ad35fd9"></script>
+<script src="js/audio.js?v=0ad35fd9"></script>
+<script src="js/gallery.js?v=0ad35fd9"></script>
 <script src="js/vendor/qrcode.js"></script>
 <script src="js/share-config.js"></script>
-<script src="js/share.js?v=a886f8bb"></script>
-<script src="js/ui.js?v=a886f8bb"></script>
-<script src="js/exhibit.js?v=a886f8bb"></script>
+<script src="js/share.js?v=0ad35fd9"></script>
+<script src="js/ui.js?v=0ad35fd9"></script>
+<script src="js/exhibit.js?v=0ad35fd9"></script>
 </body>
 </html>
